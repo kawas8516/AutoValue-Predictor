@@ -1,0 +1,7501 @@
+{
+  "model": "Ensemble(RF+ET+HGB)",
+  "trained_on": "2026-10-29",
+  "sklearn_version": "1.8.0",
+  "reference_year": 2024,
+  "input_columns": [
+    "brand",
+    "model",
+    "variant",
+    "manufacturing_year",
+    "kms_driven",
+    "ownership",
+    "fuel_type",
+    "transmission",
+    "insurance_validity",
+    "seats",
+    "engine_cc",
+    "mileage_kmpl"
+  ],
+  "rows": 1104,
+  "train_size": 885,
+  "test_size": 219,
+  "cv_metrics": {
+    "Ridge": {
+      "r2": 0.572,
+      "mae_lakhs": 4.73,
+      "mape_pct": 24.2,
+      "median_ape_pct": 17.8,
+      "within_20pct": 55.9
+    },
+    "RandomForest": {
+      "r2": 0.61,
+      "mae_lakhs": 3.71,
+      "mape_pct": 17.8,
+      "median_ape_pct": 11.6,
+      "within_20pct": 71.2
+    },
+    "ExtraTrees": {
+      "r2": 0.623,
+      "mae_lakhs": 3.68,
+      "mape_pct": 17.7,
+      "median_ape_pct": 12.0,
+      "within_20pct": 69.8
+    },
+    "HistGradientBoosting": {
+      "r2": 0.617,
+      "mae_lakhs": 4.03,
+      "mape_pct": 18.6,
+      "median_ape_pct": 12.3,
+      "within_20pct": 70.6
+    },
+    "Ensemble(RF+ET+HGB)": {
+      "r2": 0.624,
+      "mae_lakhs": 3.65,
+      "mape_pct": 17.1,
+      "median_ape_pct": 11.7,
+      "within_20pct": 73.2
+    }
+  },
+  "holdout_metrics": {
+    "r2": 0.679,
+    "mae_lakhs": 4.15,
+    "mape_pct": 15.4,
+    "median_ape_pct": 9.6,
+    "within_20pct": 74.4
+  },
+  "permutation_importance": {
+    "manufacturing_year": 0.2468,
+    "brand": 0.2202,
+    "model": 0.218,
+    "transmission": 0.0986,
+    "engine_cc": 0.0702,
+    "mileage_kmpl": 0.0234,
+    "variant": 0.0178,
+    "kms_driven": 0.0159,
+    "seats": 0.0063,
+    "ownership": 0.0038,
+    "fuel_type": 0.0031,
+    "insurance_validity": 0.0003
+  },
+  "interval_80pct": {
+    "low": 0.7792310016517136,
+    "high": 1.2526064551568399
+  },
+  "choices": {
+    "fuel_type": [
+      "CNG",
+      "Diesel",
+      "Petrol"
+    ],
+    "transmission": [
+      "Automatic",
+      "Manual"
+    ],
+    "insurance_validity": [
+      "Comprehensive",
+      "Not Available",
+      "Third Party",
+      "Zero Dep"
+    ],
+    "ownership": [
+      1,
+      2,
+      3,
+      5
+    ]
+  },
+  "ranges": {
+    "manufacturing_year": [
+      2007,
+      2023
+    ],
+    "kms_driven": [
+      0,
+      300000
+    ]
+  },
+  "catalog": {
+    "Audi": {
+      "A3": {
+        "A3 35 TDI Premium Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 20.38,
+          "years": [
+            2018,
+            2020
+          ]
+        }
+      },
+      "A4": {
+        "A4 2.0 TDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 16.55,
+          "years": [
+            2013
+          ]
+        },
+        "A4 2.0 TDI Premium Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 17.11,
+          "years": [
+            2015
+          ]
+        },
+        "A4 30 TFSI Premium Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1395.0,
+          "mileage_kmpl": 17.84,
+          "years": [
+            2017
+          ]
+        },
+        "A4 30 TFSI Technology": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1395.0,
+          "mileage_kmpl": 17.84,
+          "years": [
+            2017
+          ]
+        },
+        "A4 35 TDI Premium": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 17.11,
+          "years": [
+            2015
+          ]
+        },
+        "A4 35 TDI Technology": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 18.25,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "A6": {
+        "A6 2.0 TDI Premium Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 17.68,
+          "years": [
+            2013
+          ]
+        },
+        "A6 35 TDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 18.53,
+          "years": [
+            2015,
+            2016
+          ]
+        },
+        "A6 45 TFSI Technology BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1984.0,
+          "mileage_kmpl": 14.11,
+          "years": [
+            2021
+          ]
+        },
+        "A6 45 TFSI Technology WO Matrix BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1984.0,
+          "mileage_kmpl": 14.11,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "A8": {
+        "A8 L 3.0 TDI quattro": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 2967.0,
+          "mileage_kmpl": 16.77,
+          "years": [
+            2015
+          ]
+        }
+      },
+      "Q2": {
+        "Q2 Premium": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2021
+          ]
+        },
+        "Q2 Premium Plus I": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Q3": {
+        "Q3 30 TFSI Premium FWD": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1395.0,
+          "mileage_kmpl": 16.9,
+          "years": [
+            2018
+          ]
+        },
+        "Q3 35 TDI Quattro Premium": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 15.73,
+          "years": [
+            2012
+          ]
+        },
+        "Q3 35 TDI Quattro Premium Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 15.73,
+          "years": [
+            2016
+          ]
+        }
+      },
+      "Q5": {
+        "Q5 30 TDI quattro Premium": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 14.16,
+          "years": [
+            2014
+          ]
+        },
+        "Q5 35TDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1968.0,
+          "mileage_kmpl": 17.01,
+          "years": [
+            2018
+          ]
+        },
+        "Q5 Premium plus BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1976.0,
+          "mileage_kmpl": 13.82,
+          "years": [
+            2022
+          ]
+        },
+        "Q5 Technology BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1984.0,
+          "mileage_kmpl": 13.47,
+          "years": [
+            2021,
+            2022
+          ]
+        }
+      },
+      "Q7": {
+        "Q7 3.0 TDI Quattro Technology": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2967.0,
+          "mileage_kmpl": 12.07,
+          "years": [
+            2017
+          ]
+        },
+        "Q7 45 TDI Quattro Premium Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2967.0,
+          "mileage_kmpl": 14.75,
+          "years": [
+            2016,
+            2019
+          ]
+        },
+        "Q7 45 TDI Quattro Technology": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2967.0,
+          "mileage_kmpl": 14.75,
+          "years": [
+            2015,
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "Q7 Technology 2022-2022": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2995.0,
+          "mileage_kmpl": 11.21,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Q8": {
+        "Q8 55 TFSI Quattro BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2995.0,
+          "mileage_kmpl": 9.8,
+          "years": [
+            2021
+          ]
+        },
+        "Q8 Standard": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2995.0,
+          "mileage_kmpl": 9.8,
+          "years": [
+            2023
+          ]
+        }
+      }
+    },
+    "BMW": {
+      "2": {
+        "2 Series 220i M Sport BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 14.82,
+          "years": [
+            2022
+          ]
+        },
+        "2 Series 220i M Sport Pro BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 14.82,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "3": {
+        "3 Series 320d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 22.69,
+          "years": [
+            2017
+          ]
+        },
+        "3 Series 320d Luxury Line": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 20.78,
+          "years": [
+            2014,
+            2018
+          ]
+        },
+        "3 Series 320d Prestige": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 18.88,
+          "years": [
+            2014
+          ]
+        },
+        "3 Series 320i Touring": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 12.05,
+          "years": [
+            2012
+          ]
+        },
+        "3 Series Gran Limousine 320Ld Luxury Line": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 19.62,
+          "years": [
+            2022
+          ]
+        },
+        "3 Series Gran Limousine 330Li M Sport First Edition": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 15.3,
+          "years": [
+            2021
+          ]
+        },
+        "3 Series M340i xDrive": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2998.0,
+          "mileage_kmpl": 13.02,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "5": {
+        "5 Series 520d Luxury Line": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 20.37,
+          "years": [
+            2015,
+            2019,
+            2021,
+            2022
+          ]
+        },
+        "5 Series 520d Sport Line": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 22.48,
+          "years": [
+            2018
+          ]
+        },
+        "5 Series 530i M Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 15.01,
+          "years": [
+            2019
+          ]
+        },
+        "5 Series 530i M Sport BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 14.82,
+          "years": [
+            2023
+          ]
+        }
+      },
+      "6": {
+        "6 Series GT 630d Luxury Line": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 17.09,
+          "years": [
+            2019
+          ]
+        },
+        "6 Series GT 630i M Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 13.32,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "7": {
+        "7 Series 730Ld Design Pure Excellence": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 16.77,
+          "years": [
+            2016
+          ]
+        },
+        "7 Series 740Li M Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 2998.0,
+          "mileage_kmpl": 11.86,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "M2": {
+        "M2 Competition": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 2979.0,
+          "mileage_kmpl": 10.63,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "X1": {
+        "X1 sDrive 20D xLine": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 17.05,
+          "years": [
+            2019
+          ]
+        },
+        "X1 sDrive 20d xLine": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 20.68,
+          "years": [
+            2016,
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "X1 sDrive20d Expedition": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 20.68,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "X1 sDrive20i xLine": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 15.71,
+          "years": [
+            2018
+          ]
+        },
+        "X1 xDrive 20d xLine": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 20.68,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "X3": {
+        "X3 xDrive 20d Luxury Line": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 16.55,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "X3 xDrive20d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 16.09,
+          "years": [
+            2012
+          ]
+        },
+        "X3 xDrive20d xLine": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 18.56,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "X4": {
+        "X4 M Sport X xDrive20d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 16.55,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "X5": {
+        "X5 xDrive 30d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 15.3,
+          "years": [
+            2015
+          ]
+        },
+        "X5 xDrive 30d Design Pure Experience 5 Seater": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 15.97,
+          "years": [
+            2015
+          ]
+        },
+        "X5 xDrive 30d M Sport": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 15.97,
+          "years": [
+            2014
+          ]
+        },
+        "X5 xDrive 30d xLine": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 13.38,
+          "years": [
+            2019
+          ]
+        },
+        "X5 xDrive30d Edition X": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 15.97,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "X6": {
+        "X6 Xdrive40i M Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2998.0,
+          "mileage_kmpl": 10.31,
+          "years": [
+            2020
+          ]
+        },
+        "X6 xDrive 40d M Sport": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 15.87,
+          "years": [
+            2015
+          ]
+        }
+      },
+      "X7": {
+        "X7 xDrive 40i M Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2998.0,
+          "mileage_kmpl": 10.54,
+          "years": [
+            2019,
+            2021
+          ]
+        },
+        "X7 xDrive30d DPE Signature": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 13.38,
+          "years": [
+            2020
+          ]
+        }
+      }
+    },
+    "Datsun": {
+      "GO": {
+        "GO T Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 19.02,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "RediGO": {
+        "RediGO 1.0 T Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 22.5,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "RediGO T Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 799.0,
+          "mileage_kmpl": 22.7,
+          "years": [
+            2018
+          ]
+        }
+      }
+    },
+    "Fiat": {
+      "Punto": {
+        "Punto 1.3 Emotion": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 20.3,
+          "years": [
+            2010
+          ]
+        }
+      }
+    },
+    "Ford": {
+      "Aspire": {
+        "Aspire Titanium Plus BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1194.0,
+          "mileage_kmpl": 19.4,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Ecosport": {
+        "Ecosport 1.5 DV5 MT Titanium": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 22.7,
+          "years": [
+            2014
+          ]
+        },
+        "Ecosport 1.5 Diesel Titanium": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 21.7,
+          "years": [
+            2015,
+            2018,
+            2020
+          ]
+        },
+        "Ecosport 1.5 Diesel Titanium BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 23.0,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "Ecosport 1.5 Diesel Titanium Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 21.7,
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "Ecosport 1.5 Diesel Trend BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 23.0,
+          "years": [
+            2018
+          ]
+        },
+        "Ecosport 1.5 Petrol Titanium AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1496.0,
+          "mileage_kmpl": 14.7,
+          "years": [
+            2016
+          ]
+        },
+        "Ecosport 1.5 Petrol Titanium BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2018
+          ]
+        },
+        "Ecosport 1.5 Petrol Titanium Plus AT BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 14.8,
+          "years": [
+            2020
+          ]
+        },
+        "Ecosport 1.5 Petrol Titanium Plus BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2019
+          ]
+        },
+        "Ecosport 1.5 Ti VCT AT Titanium": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1499.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2015
+          ]
+        },
+        "Ecosport 1.5 Ti VCT AT Titanium BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1499.0,
+          "mileage_kmpl": 15.63,
+          "years": [
+            2016,
+            2017
+          ]
+        }
+      },
+      "Endeavour": {
+        "Endeavour 2.2 Trend AT 4X2": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2198.0,
+          "mileage_kmpl": 12.62,
+          "years": [
+            2018
+          ]
+        },
+        "Endeavour 3.2 Titanium AT 4X4": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 3198.0,
+          "mileage_kmpl": 10.91,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Endeavour Titanium Plus 4X4 AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1996.0,
+          "mileage_kmpl": 12.4,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "Figo": {
+        "Figo Petrol EXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1194.0,
+          "mileage_kmpl": 20.4,
+          "years": [
+            2011
+          ]
+        },
+        "Figo Titanium BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1194.0,
+          "mileage_kmpl": 20.4,
+          "years": [
+            2020
+          ]
+        }
+      }
+    },
+    "Honda": {
+      "Amaze": {
+        "Amaze EX i-Vtech": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2014
+          ]
+        },
+        "Amaze S Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 24.7,
+          "years": [
+            2016
+          ]
+        },
+        "Amaze S Option i-VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2017
+          ]
+        },
+        "Amaze S Petrol": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2016
+          ]
+        },
+        "Amaze S i-DTEC": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 25.8,
+          "years": [
+            2020
+          ]
+        },
+        "Amaze S i-VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "Amaze S i-Vtech": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2015,
+            2016
+          ]
+        },
+        "Amaze V CVT Petrol": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.3,
+          "years": [
+            2018
+          ]
+        },
+        "Amaze VX AT i-Vtech": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 15.5,
+          "years": [
+            2013
+          ]
+        },
+        "Amaze VX CVT i-VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.1,
+          "years": [
+            2017
+          ]
+        },
+        "Amaze VX i-VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2014,
+            2018,
+            2019
+          ]
+        },
+        "Amaze VX i-Vtech": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2013
+          ]
+        }
+      },
+      "BR-V": {
+        "BR-V i-DTEC S MT": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 21.9,
+          "years": [
+            2017
+          ]
+        },
+        "BR-V i-VTEC S MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 15.4,
+          "years": [
+            2016
+          ]
+        },
+        "BR-V i-VTEC V CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 15.4,
+          "years": [
+            2016
+          ]
+        },
+        "BR-V i-VTEC V MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 15.4,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "Brio": {
+        "Brio 1.2 S Option MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 18.5,
+          "years": [
+            2018
+          ]
+        },
+        "Brio 1.2 VX AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2018
+          ]
+        },
+        "Brio 1.2 VX MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 18.5,
+          "years": [
+            2016
+          ]
+        },
+        "Brio S MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 19.4,
+          "years": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "Brio V MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 19.4,
+          "years": [
+            2013
+          ]
+        },
+        "Brio VX AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2015
+          ]
+        }
+      },
+      "CR-V": {
+        "CR-V 2.0 CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 14.4,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "City": {
+        "City 1.5 S MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2011
+          ]
+        },
+        "City 1.5 V MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2010
+          ]
+        },
+        "City 1.5 V MT Exclusive": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2017
+          ]
+        },
+        "City S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 16.8,
+          "years": [
+            2012
+          ]
+        },
+        "City V AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 15.6,
+          "years": [
+            2012
+          ]
+        },
+        "City V MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 16.8,
+          "years": [
+            2012,
+            2015
+          ]
+        },
+        "City VX CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.5,
+          "mileage_kmpl": 17.9,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "City ZX CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 18.3,
+          "years": [
+            2020,
+            2021,
+            2023
+          ]
+        },
+        "City i DTEC SV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 26.0,
+          "years": [
+            2014
+          ]
+        },
+        "City i DTEC V": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 26.0,
+          "years": [
+            2015
+          ]
+        },
+        "City i DTEC VX": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 25.1,
+          "years": [
+            2015
+          ]
+        },
+        "City i DTec SV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 26.0,
+          "years": [
+            2016
+          ]
+        },
+        "City i DTec VX": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 26.0,
+          "years": [
+            2014
+          ]
+        },
+        "City i VTEC CVT SV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2015
+          ]
+        },
+        "City i VTEC CVT VX": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "City i VTEC E": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1173.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2015
+          ]
+        },
+        "City i VTEC S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.4,
+          "years": [
+            2013
+          ]
+        },
+        "City i VTEC SV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.6,
+          "years": [
+            2014,
+            2016,
+            2017
+          ]
+        },
+        "City i VTEC V": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.6,
+          "years": [
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "City i VTEC VX": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.6,
+          "years": [
+            2014,
+            2015
+          ]
+        },
+        "City i VTEC VX Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2015
+          ]
+        },
+        "City i VTEC VX Option BL": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2016
+          ]
+        },
+        "City i-DTEC ZX": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 25.6,
+          "years": [
+            2019
+          ]
+        },
+        "City i-VTEC CVT VX": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2017,
+            2020
+          ]
+        },
+        "City i-VTEC CVT ZX": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Civic": {
+        "Civic VX": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1799.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "Jazz": {
+        "Jazz 1.2 S i VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.7,
+          "years": [
+            2017
+          ]
+        },
+        "Jazz 1.2 SV i VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.7,
+          "years": [
+            2017
+          ]
+        },
+        "Jazz 1.2 V AT i VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 19.0,
+          "years": [
+            2018
+          ]
+        },
+        "Jazz 1.2 V i VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.7,
+          "years": [
+            2016,
+            2017
+          ]
+        },
+        "Jazz 1.2 VX i VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.7,
+          "years": [
+            2015
+          ]
+        },
+        "Jazz 1.5 E i DTEC": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 986.0,
+          "mileage_kmpl": 18.7,
+          "years": [
+            2017
+          ]
+        },
+        "Jazz 1.5 V i DTEC": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 27.3,
+          "years": [
+            2016
+          ]
+        },
+        "Jazz V CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.65,
+          "years": [
+            2017,
+            2018,
+            2021
+          ]
+        },
+        "Jazz VX CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.65,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "Jazz ZX CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.1,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Mobilio": {
+        "Mobilio S i-DTEC": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 24.2,
+          "years": [
+            2014
+          ]
+        },
+        "Mobilio V i-VTEC": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.3,
+          "years": [
+            2014
+          ]
+        }
+      },
+      "WR-V": {
+        "WR-V i-DTEC V": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 25.5,
+          "years": [
+            2019
+          ]
+        },
+        "WR-V i-DTEC VX": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 25.5,
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        "WR-V i-VTEC S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.5,
+          "years": [
+            2017
+          ]
+        },
+        "WR-V i-VTEC VX": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.5,
+          "years": [
+            2017,
+            2018,
+            2019
+          ]
+        }
+      }
+    },
+    "Hyundai": {
+      "Accent": {
+        "Accent GLE": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2010
+          ]
+        }
+      },
+      "Alcazar": {
+        "Alcazar Platinum (O) Diesel AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 6,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 23.8,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Creta": {
+        "Creta 1.4 E Plus CRDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 887.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2017
+          ]
+        },
+        "Creta 1.4 S": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 22.1,
+          "years": [
+            2019
+          ]
+        },
+        "Creta 1.6 CRDi AT SX Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 17.01,
+          "years": [
+            2019
+          ]
+        },
+        "Creta 1.6 CRDi SX Option": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 19.67,
+          "years": [
+            2015,
+            2018
+          ]
+        },
+        "Creta 1.6 CRDi SX Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 19.67,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Creta 1.6 E Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2018
+          ]
+        },
+        "Creta 1.6 Gamma SX Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 15.29,
+          "years": [
+            2015,
+            2016,
+            2017
+          ]
+        },
+        "Creta 1.6 SX": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2018
+          ]
+        },
+        "Creta 1.6 SX Automatic": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 14.8,
+          "years": [
+            2016,
+            2018,
+            2019
+          ]
+        },
+        "Creta 1.6 SX Automatic Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 17.6,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "Creta 1.6 SX Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 20.5,
+          "years": [
+            2016,
+            2018
+          ]
+        },
+        "Creta 1.6 SX Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2018
+          ]
+        },
+        "Creta 1.6 VTVT AT SX Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 13.0,
+          "years": [
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "Creta 1.6 VTVT E Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 15.29,
+          "years": [
+            2017
+          ]
+        },
+        "Creta 1.6 VTVT S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 15.29,
+          "years": [
+            2017
+          ]
+        },
+        "Creta SX Opt Diesel AT BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2020
+          ]
+        },
+        "Creta SX Opt IVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 14.0,
+          "years": [
+            2022
+          ]
+        },
+        "Creta SX Turbo BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1353.0,
+          "mileage_kmpl": 16.8,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "EON": {
+        "EON D Lite Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 814.0,
+          "mileage_kmpl": 21.1,
+          "years": [
+            2013,
+            2014
+          ]
+        },
+        "EON Era Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 814.0,
+          "mileage_kmpl": 21.1,
+          "years": [
+            2015,
+            2016
+          ]
+        },
+        "EON Magna Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 814.0,
+          "mileage_kmpl": 21.1,
+          "years": [
+            2016
+          ]
+        }
+      },
+      "Elantra": {
+        "Elantra 1.6 SX Option AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 18.23,
+          "years": [
+            2018
+          ]
+        },
+        "Elantra 2.0 SX": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 14.59,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Elantra CRDi Base": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 22.7,
+          "years": [
+            2013
+          ]
+        },
+        "Elantra CRDi SX AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 19.5,
+          "years": [
+            2012
+          ]
+        },
+        "Elantra SX": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1797.0,
+          "mileage_kmpl": 16.3,
+          "years": [
+            2014
+          ]
+        },
+        "Elantra SX AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1797.0,
+          "mileage_kmpl": 14.5,
+          "years": [
+            2014
+          ]
+        }
+      },
+      "Grand": {
+        "Grand i10 1.2 CRDi Sportz": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1186.0,
+          "mileage_kmpl": 24.0,
+          "years": [
+            2017
+          ]
+        },
+        "Grand i10 1.2 Kappa Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2018
+          ]
+        },
+        "Grand i10 1.2 Kappa Magna BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2013,
+            2017
+          ]
+        },
+        "Grand i10 1.2 Kappa Sportz BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "Grand i10 1.2 Kappa Sportz Option AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Grand i10 AT Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2014,
+            2015
+          ]
+        },
+        "Grand i10 Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "Grand i10 Asta Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2014,
+            2015
+          ]
+        },
+        "Grand i10 Asta Option AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2016
+          ]
+        },
+        "Grand i10 CRDi Asta": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1120.0,
+          "mileage_kmpl": 24.0,
+          "years": [
+            2015
+          ]
+        },
+        "Grand i10 CRDi Magna": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2015
+          ]
+        },
+        "Grand i10 Magna": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "Grand i10 Magna CNG": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2015
+          ]
+        },
+        "Grand i10 Nios AMT Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.7,
+          "years": [
+            2015
+          ]
+        },
+        "Grand i10 Nios AMT Sportz": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.7,
+          "years": [
+            2019,
+            2020,
+            2021
+          ]
+        },
+        "Grand i10 Nios Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.7,
+          "years": [
+            2022
+          ]
+        },
+        "Grand i10 Nios Magna BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2023
+          ]
+        },
+        "Grand i10 Nios Sportz": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.7,
+          "years": [
+            2021
+          ]
+        },
+        "Grand i10 Nios Sportz CNG": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6805.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2020
+          ]
+        },
+        "Grand i10 Sportz": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2014,
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "Grand i10 Sportz Petrol BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.9,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Santro": {
+        "Santro Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1086.0,
+          "mileage_kmpl": 20.3,
+          "years": [
+            2021
+          ]
+        },
+        "Santro Sportz BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1086.0,
+          "mileage_kmpl": 20.3,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "Santro Xing GLS": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1086.0,
+          "mileage_kmpl": 17.92,
+          "years": [
+            2011
+          ]
+        },
+        "Santro Xing GLS CNG": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1086.0,
+          "mileage_kmpl": 11.88,
+          "years": [
+            2013
+          ]
+        }
+      },
+      "Tucson": {
+        "Tucson 2.0 Dual VTVT 2WD AT GLS": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 12.95,
+          "years": [
+            2018
+          ]
+        },
+        "Tucson 2.0 e-VGT 4WD AT GLS": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1995.0,
+          "mileage_kmpl": 16.38,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "Venue": {
+        "Venue E Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 986.0,
+          "mileage_kmpl": 18.27,
+          "years": [
+            2020
+          ]
+        },
+        "Venue S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2021
+          ]
+        },
+        "Venue SX BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 18.27,
+          "years": [
+            2022
+          ]
+        },
+        "Venue SX Opt Diesel BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 23.7,
+          "years": [
+            2020
+          ]
+        },
+        "Venue SX Plus Turbo DCT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 18.15,
+          "years": [
+            2019,
+            2020,
+            2021
+          ]
+        },
+        "Venue SX Plus Turbo DCT BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 18.15,
+          "years": [
+            2019
+          ]
+        },
+        "Venue SX Turbo": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 18.27,
+          "years": [
+            2019,
+            2020,
+            2021
+          ]
+        }
+      },
+      "Verna": {
+        "Verna 1.4 VTVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 17.43,
+          "years": [
+            2016
+          ]
+        },
+        "Verna 1.6 CRDi S Option": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 23.9,
+          "years": [
+            2015
+          ]
+        },
+        "Verna 1.6 SX CRDI (O) AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1582.0,
+          "mileage_kmpl": 22.32,
+          "years": [
+            2014,
+            2015
+          ]
+        },
+        "Verna 1.6 SX VTVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 17.01,
+          "years": [
+            2013
+          ]
+        },
+        "Verna 1.6 VTVT S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 17.01,
+          "years": [
+            2016
+          ]
+        },
+        "Verna 1.6 VTVT SX Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 17.01,
+          "years": [
+            2017
+          ]
+        },
+        "Verna SX Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 25.0,
+          "years": [
+            2021
+          ]
+        },
+        "Verna SX IVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 18.45,
+          "years": [
+            2021
+          ]
+        },
+        "Verna VTVT 1.4 EX": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1368.0,
+          "mileage_kmpl": 19.1,
+          "years": [
+            2018
+          ]
+        },
+        "Verna VTVT 1.6 AT EX": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2018
+          ]
+        },
+        "Verna VTVT 1.6 AT SX Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Verna VTVT 1.6 SX": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "Verna VTVT 1.6 SX Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1591.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Xcent": {
+        "Xcent 1.2 Kappa S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 19.1,
+          "years": [
+            2014,
+            2016
+          ]
+        },
+        "Xcent 1.2 VTVT E Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.14,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "i10": {
+        "i10 Era": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6805.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2009,
+            2013
+          ]
+        },
+        "i10 Era 1.1": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6805.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2009
+          ]
+        },
+        "i10 Magna": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 789.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2012,
+            2017
+          ]
+        },
+        "i10 Magna 1.1": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6805.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2010
+          ]
+        },
+        "i10 Magna 1.1 iTech SE": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6805.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2012
+          ]
+        },
+        "i10 Magna 1.1L": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6805.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2011,
+            2013,
+            2014
+          ]
+        },
+        "i10 Magna 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 789.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2010,
+            2011
+          ]
+        },
+        "i10 Magna 1.2 iTech SE": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 789.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2014
+          ]
+        },
+        "i10 Sportz": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.36,
+          "years": [
+            2009,
+            2013,
+            2014,
+            2015,
+            2016
+          ]
+        },
+        "i10 Sportz 1.1L": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1086.0,
+          "mileage_kmpl": 19.81,
+          "years": [
+            2014
+          ]
+        },
+        "i10 Sportz AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 16.95,
+          "years": [
+            2011
+          ]
+        }
+      },
+      "i20": {
+        "i20 1.2 Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2019
+          ]
+        },
+        "i20 1.2 Magna": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.5,
+          "years": [
+            2011
+          ]
+        },
+        "i20 1.2 Magna Executive": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2017
+          ]
+        },
+        "i20 1.2 Sportz Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2012
+          ]
+        },
+        "i20 1.4 Asta": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 22.54,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "i20 1.4 CRDi Asta": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 23.0,
+          "years": [
+            2011
+          ]
+        },
+        "i20 Active 1.4 S": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 21.19,
+          "years": [
+            2018
+          ]
+        },
+        "i20 Active 1.4 SX": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 21.19,
+          "years": [
+            2015
+          ]
+        },
+        "i20 Asta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2009
+          ]
+        },
+        "i20 Asta 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2014,
+            2015
+          ]
+        },
+        "i20 Asta 1.4 CRDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 22.54,
+          "years": [
+            2015
+          ]
+        },
+        "i20 Asta Opt": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.0,
+          "years": [
+            2022
+          ]
+        },
+        "i20 Asta Opt BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.0,
+          "years": [
+            2021
+          ]
+        },
+        "i20 Asta Opt Turbo DCT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 20.28,
+          "years": [
+            2021
+          ]
+        },
+        "i20 Asta Option 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2016,
+            2018
+          ]
+        },
+        "i20 Asta Option 1.4 CRDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 22.54,
+          "years": [
+            2016,
+            2017
+          ]
+        },
+        "i20 Diesel Sportz": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 22.54,
+          "years": [
+            2018
+          ]
+        },
+        "i20 Magna": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.5,
+          "years": [
+            2011,
+            2012
+          ]
+        },
+        "i20 Magna 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2015,
+            2016
+          ]
+        },
+        "i20 Magna 1.4 CRDi (Diesel)": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1396.0,
+          "mileage_kmpl": 21.9,
+          "years": [
+            2013
+          ]
+        },
+        "i20 Magna Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2020
+          ]
+        },
+        "i20 Magna Plus BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2018
+          ]
+        },
+        "i20 N-Line N8 DCT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 20.25,
+          "years": [
+            2021,
+            2022
+          ]
+        },
+        "i20 Sportz 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2014,
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "i20 Sportz IVT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 19.65,
+          "years": [
+            2021
+          ]
+        },
+        "i20 Sportz Option 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2016
+          ]
+        },
+        "i20 Sportz Plus BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2019
+          ]
+        }
+      }
+    },
+    "Isuzu": {
+      "MU-X": {
+        "MU-X 4X2": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2999.0,
+          "mileage_kmpl": 13.8,
+          "years": [
+            2018
+          ]
+        }
+      }
+    },
+    "Jaguar": {
+      "F-Pace": {
+        "F-Pace Prestige 2.0 AWD": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 16.38,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "XE": {
+        "XE 2.0L Diesel Portfolio": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 13.5,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "XF": {
+        "XF 2.0 Diesel Portfolio": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 19.33,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "XJ": {
+        "XJ 2.0L Portfolio": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 9.43,
+          "years": [
+            2017
+          ]
+        },
+        "XJ 3.0L Portfolio": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2993.0,
+          "mileage_kmpl": 14.47,
+          "years": [
+            2016
+          ]
+        }
+      }
+    },
+    "Jeep": {
+      "Compass": {
+        "Compass 1.4 Limited": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1368.0,
+          "mileage_kmpl": 16.0,
+          "years": [
+            2019
+          ]
+        },
+        "Compass 1.4 Limited Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1368.0,
+          "mileage_kmpl": 16.0,
+          "years": [
+            2019
+          ]
+        },
+        "Compass 1.4 Limited Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1368.0,
+          "mileage_kmpl": 14.1,
+          "years": [
+            2020
+          ]
+        },
+        "Compass 1.4 Limited Plus BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1368.0,
+          "mileage_kmpl": 16.0,
+          "years": [
+            2019
+          ]
+        },
+        "Compass 1.4 Sport BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1368.0,
+          "mileage_kmpl": 14.3,
+          "years": [
+            2021
+          ]
+        },
+        "Compass 2.0 Limited": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 17.1,
+          "years": [
+            2018
+          ]
+        },
+        "Compass 2.0 Limited Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 17.1,
+          "years": [
+            2020
+          ]
+        },
+        "Compass 2.0 Longitude Option BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 17.1,
+          "years": [
+            2018
+          ]
+        },
+        "Compass 2.0 Sport": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 17.1,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "Grand": {
+        "Grand Cherokee Summit 4X4": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2998.0,
+          "mileage_kmpl": 12.8,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "Wrangler": {
+        "Wrangler Rubicon": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 12.1,
+          "years": [
+            2023
+          ]
+        }
+      }
+    },
+    "Kia": {
+      "Carens": {
+        "Carens Prestige Plus Turbo DCT 2022-2023": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1353.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Carnival": {
+        "Carnival Premium": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2199.0,
+          "mileage_kmpl": 14.11,
+          "years": [
+            2021
+          ]
+        },
+        "Carnival Prestige": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2199.0,
+          "mileage_kmpl": 14.11,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "Seltos": {
+        "Seltos GTK": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1353.0,
+          "mileage_kmpl": 16.1,
+          "years": [
+            2019
+          ]
+        },
+        "Seltos GTX DCT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1353.0,
+          "mileage_kmpl": 16.2,
+          "years": [
+            2020
+          ]
+        },
+        "Seltos GTX Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1353.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2020
+          ]
+        },
+        "Seltos GTX Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1353.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2019,
+            2020
+          ]
+        },
+        "Seltos GTX Plus DCT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1353.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2019
+          ]
+        },
+        "Seltos GTX Plus Diesel AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2020
+          ]
+        },
+        "Seltos HTK Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2023
+          ]
+        },
+        "Seltos HTK Plus G": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 16.8,
+          "years": [
+            2020
+          ]
+        },
+        "Seltos HTX IVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1423.0,
+          "mileage_kmpl": 16.65,
+          "years": [
+            2020
+          ]
+        },
+        "Seltos HTX IVT G": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 16.8,
+          "years": [
+            2021,
+            2023
+          ]
+        },
+        "Seltos HTX Plus AT D": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2019
+          ]
+        },
+        "Seltos HTX Plus Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 20.8,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "Sonet": {
+        "Sonet GTX Plus Diesel BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 18.2,
+          "years": [
+            2020
+          ]
+        },
+        "Sonet HTX Plus Turbo iMT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 18.2,
+          "years": [
+            2021
+          ]
+        },
+        "Sonet HTX Turbo DCT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 18.2,
+          "years": [
+            2021
+          ]
+        }
+      }
+    },
+    "Lamborghini": {
+      "Urus": {
+        "Urus V8": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 641.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2018
+          ]
+        }
+      }
+    },
+    "Land Rover": {
+      "Discovery": {
+        "Discovery HSE 3.0 Si6": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2995.0,
+          "mileage_kmpl": 9.17,
+          "years": [
+            2018
+          ]
+        },
+        "Discovery Sport Petrol HSE 7S": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 12.81,
+          "years": [
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "Discovery Sport Petrol SE 7S": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 12.83,
+          "years": [
+            2018
+          ]
+        },
+        "Discovery Sport TD4 SE": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 12.83,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "Range": {
+        "Range Rover 3.0 Diesel LWB Vogue": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2995.0,
+          "mileage_kmpl": 13.33,
+          "years": [
+            2019
+          ]
+        },
+        "Range Rover Evoque 2.0 R-Dynamic SE diesel 2020-2021": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2454.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2020
+          ]
+        },
+        "Range Rover Sport 2.0 Petrol SE": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 12.65,
+          "years": [
+            2019
+          ]
+        },
+        "Range Rover Velar P250 R-Dynamic SE": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2018,
+            2020
+          ]
+        },
+        "Range Rover Velar R-Dynamic S Petrol": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 15.8,
+          "years": [
+            2020,
+            2021
+          ]
+        }
+      }
+    },
+    "Lexus": {
+      "RX": {
+        "RX 450h F-Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 3456.0,
+          "mileage_kmpl": 18.8,
+          "years": [
+            2016
+          ]
+        },
+        "RX 450hL": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 3456.0,
+          "mileage_kmpl": 18.8,
+          "years": [
+            2020
+          ]
+        }
+      }
+    },
+    "MG": {
+      "Astor": {
+        "Astor Sharp EX BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 15.43,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Gloster": {
+        "Gloster Savvy 6-Str": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 6,
+          "engine_cc": 1996.0,
+          "mileage_kmpl": 12.4,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Hector": {
+        "Hector Hybrid Sharp MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1451.0,
+          "mileage_kmpl": 13.96,
+          "years": [
+            2020
+          ]
+        },
+        "Hector Plus 1.5 Turbo Sharp Pro CVT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 6,
+          "engine_cc": 1451.0,
+          "mileage_kmpl": 12.34,
+          "years": [
+            2023
+          ]
+        },
+        "Hector Plus Sharp DCT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 6,
+          "engine_cc": 1451.0,
+          "mileage_kmpl": 11.67,
+          "years": [
+            2020
+          ]
+        },
+        "Hector Sharp AT BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1451.0,
+          "mileage_kmpl": 13.96,
+          "years": [
+            2020
+          ]
+        },
+        "Hector Sharp CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1451.0,
+          "mileage_kmpl": 13.96,
+          "years": [
+            2021,
+            2022
+          ]
+        },
+        "Hector Sharp DCT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1451.0,
+          "mileage_kmpl": 13.96,
+          "years": [
+            2021
+          ]
+        },
+        "Hector Sharp Diesel MT": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 17.41,
+          "years": [
+            2020
+          ]
+        }
+      }
+    },
+    "Mahindra": {
+      "Alturas": {
+        "Alturas G4 4X2 AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2157.0,
+          "mileage_kmpl": 12.35,
+          "years": [
+            2019
+          ]
+        },
+        "Alturas G4 4X4 AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2157.0,
+          "mileage_kmpl": 12.05,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Bolero": {
+        "Bolero ZLX": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2523.0,
+          "mileage_kmpl": 15.96,
+          "years": [
+            2018
+          ]
+        },
+        "Bolero mHAWK D70 ZLX": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 16.5,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "KUV": {
+        "KUV 100 mFALCON G80 K2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 6,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "Marazzo": {
+        "Marazzo M8": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 17.3,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "NuvoSport": {
+        "NuvoSport N6": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 17.45,
+          "years": [
+            2016
+          ]
+        }
+      },
+      "Scorpio": {
+        "Scorpio N Z8L AT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.4,
+          "years": [
+            2022,
+            2023
+          ]
+        },
+        "Scorpio S10 AT 4WD": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.4,
+          "years": [
+            2015
+          ]
+        },
+        "Scorpio S11": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.4,
+          "years": [
+            2018
+          ]
+        },
+        "Scorpio S6 Plus 7 Seater": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.4,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "TUV": {
+        "TUV 300 T10": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 18.49,
+          "years": [
+            2019
+          ]
+        },
+        "TUV 300 T6 Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 18.49,
+          "years": [
+            2019
+          ]
+        },
+        "TUV 300 T8 AMT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 18.49,
+          "years": [
+            2016
+          ]
+        },
+        "TUV 300 mHAWK100 T8": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1493.0,
+          "mileage_kmpl": 18.49,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "Thar": {
+        "Thar LX 4-Str Convert Top AT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 15.2,
+          "years": [
+            2021,
+            2022
+          ]
+        }
+      },
+      "XUV300": {
+        "XUV300 W6 Turbo": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 19.85,
+          "years": [
+            2023
+          ]
+        },
+        "XUV300 W8 AMT Optional Diesel BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 19.7,
+          "years": [
+            2021
+          ]
+        },
+        "XUV300 W8 Diesel BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 20.0,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "XUV500": {
+        "XUV500 W11 AT BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.1,
+          "years": [
+            2018
+          ]
+        },
+        "XUV500 W4": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.1,
+          "years": [
+            2015
+          ]
+        },
+        "XUV500 W5": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.1,
+          "years": [
+            2018
+          ]
+        },
+        "XUV500 W6 1.99 mHawk": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1997.0,
+          "mileage_kmpl": 16.0,
+          "years": [
+            2018
+          ]
+        },
+        "XUV500 W7 BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.1,
+          "years": [
+            2018
+          ]
+        },
+        "XUV500 W8 2WD": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 16.0,
+          "years": [
+            2017
+          ]
+        },
+        "XUV500 W9 BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2179.0,
+          "mileage_kmpl": 15.1,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "XUV700": {
+        "XUV700 AX5 7 Str Diesel AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2023
+          ]
+        },
+        "XUV700 AX7 AT Luxury Pack": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2022
+          ]
+        },
+        "XUV700 AX7 AT Luxury Pack BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2021
+          ]
+        }
+      }
+    },
+    "Maruti": {
+      "A-Star": {
+        "A-Star AT VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 16.98,
+          "years": [
+            2011
+          ]
+        },
+        "A-Star Vxi": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 19.0,
+          "years": [
+            2010,
+            2012
+          ]
+        },
+        "A-Star Zxi": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 19.0,
+          "years": [
+            2010,
+            2011,
+            2012
+          ]
+        }
+      },
+      "Alto": {
+        "Alto 800 LXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 4733.0,
+          "mileage_kmpl": 23.0,
+          "years": [
+            2017
+          ]
+        },
+        "Alto 800 LXI S-CNG": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 4,
+          "engine_cc": 4036.0,
+          "mileage_kmpl": 23.0,
+          "years": [
+            2021
+          ]
+        },
+        "Alto 800 LXi": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 796.0,
+          "mileage_kmpl": 19.7,
+          "years": [
+            2009
+          ]
+        },
+        "Alto 800 LXi BSIII": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 796.0,
+          "mileage_kmpl": 23.0,
+          "years": [
+            2009,
+            2010
+          ]
+        },
+        "Alto 800 VXI BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 796.0,
+          "mileage_kmpl": 24.7,
+          "years": [
+            2019
+          ]
+        },
+        "Alto 800 VXI BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 796.0,
+          "mileage_kmpl": 22.05,
+          "years": [
+            2019,
+            2020
+          ]
+        },
+        "Alto K10 2010-2014 VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 671.0,
+          "mileage_kmpl": 23.0,
+          "years": [
+            2014
+          ]
+        },
+        "Alto K10 VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 23.95,
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        "Alto K10 VXI Optional": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 23.95,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Baleno": {
+        "Baleno 1.2 Alpha": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.4,
+          "years": [
+            2015,
+            2016,
+            2017,
+            2018
+          ]
+        },
+        "Baleno 1.2 CVT Alpha": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.4,
+          "years": [
+            2018
+          ]
+        },
+        "Baleno 1.2 Delta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.4,
+          "years": [
+            2015,
+            2017,
+            2022
+          ]
+        },
+        "Baleno 1.2 Sigma": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 831.0,
+          "mileage_kmpl": 21.4,
+          "years": [
+            2017
+          ]
+        },
+        "Baleno 1.2 Zeta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.4,
+          "years": [
+            2016,
+            2017,
+            2018,
+            2019,
+            2020
+          ]
+        },
+        "Baleno 1.3 Alpha": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 27.39,
+          "years": [
+            2017
+          ]
+        },
+        "Baleno 1.3 Zeta": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 27.39,
+          "years": [
+            2015
+          ]
+        },
+        "Baleno Alpha": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.01,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "Baleno Alpha AMT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.94,
+          "years": [
+            2022,
+            2023
+          ]
+        },
+        "Baleno Alpha Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 27.39,
+          "years": [
+            2018
+          ]
+        },
+        "Baleno Delta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.01,
+          "years": [
+            2017,
+            2019,
+            2020,
+            2023
+          ]
+        },
+        "Baleno Sigma": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.4,
+          "years": [
+            2021
+          ]
+        },
+        "Baleno Zeta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.01,
+          "years": [
+            2018,
+            2020,
+            2021
+          ]
+        },
+        "Baleno Zeta BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.35,
+          "years": [
+            2022
+          ]
+        },
+        "Baleno Zeta CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 19.56,
+          "years": [
+            2019,
+            2021
+          ]
+        }
+      },
+      "Brezza": {
+        "Brezza Zxi Plus BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 19.89,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Celerio": {
+        "Celerio X ZXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 21.63,
+          "years": [
+            2019
+          ]
+        },
+        "Celerio ZXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 25.24,
+          "years": [
+            2016
+          ]
+        },
+        "Celerio ZXI AMT BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 23.1,
+          "years": [
+            2019
+          ]
+        },
+        "Celerio ZXI Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 24.97,
+          "years": [
+            2023
+          ]
+        },
+        "Celerio ZXI Plus BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 24.97,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Ciaz": {
+        "Ciaz 1.3 Alpha": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 28.09,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Ciaz 1.4 AT Alpha": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1373.0,
+          "mileage_kmpl": 19.12,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Ciaz 1.4 Delta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1373.0,
+          "mileage_kmpl": 20.73,
+          "years": [
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "Ciaz 1.4 Sigma": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1373.0,
+          "mileage_kmpl": 20.73,
+          "years": [
+            2019
+          ]
+        },
+        "Ciaz 1.4 Zeta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1373.0,
+          "mileage_kmpl": 20.73,
+          "years": [
+            2017
+          ]
+        },
+        "Ciaz AT ZXi": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1373.0,
+          "mileage_kmpl": 19.12,
+          "years": [
+            2016
+          ]
+        },
+        "Ciaz Alpha AT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 20.04,
+          "years": [
+            2019
+          ]
+        },
+        "Ciaz Alpha BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 20.65,
+          "years": [
+            2022
+          ]
+        },
+        "Ciaz Delta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 20.65,
+          "years": [
+            2018
+          ]
+        },
+        "Ciaz Delta Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 28.09,
+          "years": [
+            2017
+          ]
+        },
+        "Ciaz S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 20.65,
+          "years": [
+            2021
+          ]
+        },
+        "Ciaz VDi Plus SHVS": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 28.09,
+          "years": [
+            2017
+          ]
+        },
+        "Ciaz ZDi Plus SHVS": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 28.09,
+          "years": [
+            2017
+          ]
+        },
+        "Ciaz ZXi": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1373.0,
+          "mileage_kmpl": 20.73,
+          "years": [
+            2015,
+            2016
+          ]
+        },
+        "Ciaz Zeta BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 21.56,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Ertiga": {
+        "Ertiga 1.5 VDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 24.2,
+          "years": [
+            2018
+          ]
+        },
+        "Ertiga BSIV VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1373.0,
+          "mileage_kmpl": 17.5,
+          "years": [
+            2018
+          ]
+        },
+        "Ertiga CNG VXI": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 26.08,
+          "years": [
+            2018
+          ]
+        },
+        "Ertiga LDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 23.5,
+          "years": [
+            2015
+          ]
+        },
+        "Ertiga SHVS VDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.52,
+          "years": [
+            2017
+          ]
+        },
+        "Ertiga VDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 20.77,
+          "years": [
+            2014
+          ]
+        },
+        "Ertiga VXI CNG": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1417.5,
+          "mileage_kmpl": 24.46,
+          "years": [
+            2014,
+            2022
+          ]
+        },
+        "Ertiga ZXI CNG": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 26.11,
+          "years": [
+            2022
+          ]
+        },
+        "Ertiga ZXI Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 19.01,
+          "years": [
+            2016,
+            2020
+          ]
+        }
+      },
+      "Ignis": {
+        "Ignis 1.2 AMT Alpha BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.89,
+          "years": [
+            2018
+          ]
+        },
+        "Ignis 1.2 Delta BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.89,
+          "years": [
+            2018
+          ]
+        },
+        "Ignis 1.2 Zeta BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.89,
+          "years": [
+            2017,
+            2018
+          ]
+        },
+        "Ignis Sigma BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.89,
+          "years": [
+            2022
+          ]
+        },
+        "Ignis Zeta": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.89,
+          "years": [
+            2017
+          ]
+        },
+        "Ignis Zeta AMT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.89,
+          "years": [
+            2021
+          ]
+        },
+        "Ignis Zeta BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.89,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Omni": {
+        "Omni E MPI STD": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 8,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2016
+          ]
+        }
+      },
+      "Ritz": {
+        "Ritz LDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2013
+          ]
+        },
+        "Ritz VDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2014
+          ]
+        },
+        "Ritz VXi": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2013,
+            2014
+          ]
+        }
+      },
+      "S-Presso": {
+        "S-Presso VXI Plus 2019-2022": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 21.7,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "SX4": {
+        "SX4 S Cross Alpha": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 18.55,
+          "years": [
+            2021
+          ]
+        },
+        "SX4 S Cross Alpha DDiS 200 SH": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 25.1,
+          "years": [
+            2018
+          ]
+        },
+        "SX4 S Cross DDiS 200 Zeta": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 23.65,
+          "years": [
+            2015,
+            2017
+          ]
+        },
+        "SX4 S Cross Zeta DDiS 200 SH": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 25.1,
+          "years": [
+            2017,
+            2018,
+            2019
+          ]
+        },
+        "SX4 Vxi BSIII": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1586.0,
+          "mileage_kmpl": 15.0,
+          "years": [
+            2007
+          ]
+        }
+      },
+      "Swift": {
+        "Swift 1.2 VXi BSII": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 16.1,
+          "years": [
+            2010,
+            2011
+          ]
+        },
+        "Swift AMT ZXI Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2019
+          ]
+        },
+        "Swift Dzire 1.2 Vxi BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 17.5,
+          "years": [
+            2011
+          ]
+        },
+        "Swift Dzire AMT ZDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 28.4,
+          "years": [
+            2018
+          ]
+        },
+        "Swift Dzire AMT ZDI Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 28.4,
+          "years": [
+            2017
+          ]
+        },
+        "Swift Dzire AMT ZXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2017
+          ]
+        },
+        "Swift Dzire LXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2012
+          ]
+        },
+        "Swift Dzire LXI 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2019
+          ]
+        },
+        "Swift Dzire VDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 28.4,
+          "years": [
+            2014,
+            2015,
+            2017
+          ]
+        },
+        "Swift Dzire VDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 19.3,
+          "years": [
+            2009
+          ]
+        },
+        "Swift Dzire VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 19.1,
+          "years": [
+            2012,
+            2013,
+            2014,
+            2015,
+            2016,
+            2018
+          ]
+        },
+        "Swift Dzire VXI 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2015,
+            2018
+          ]
+        },
+        "Swift Dzire VXI AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.61,
+          "years": [
+            2022
+          ]
+        },
+        "Swift Dzire VXI Optional": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.85,
+          "years": [
+            2017
+          ]
+        },
+        "Swift Dzire VXi": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1298.0,
+          "mileage_kmpl": 17.5,
+          "years": [
+            2009
+          ]
+        },
+        "Swift Dzire ZXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 19.1,
+          "years": [
+            2014
+          ]
+        },
+        "Swift Dzire ZXI 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2017
+          ]
+        },
+        "Swift LXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.6,
+          "years": [
+            2010,
+            2014,
+            2015
+          ]
+        },
+        "Swift LXI BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2012,
+            2013
+          ]
+        },
+        "Swift LXI BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2022
+          ]
+        },
+        "Swift LXI Option": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.21,
+          "years": [
+            2017
+          ]
+        },
+        "Swift VDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 22.9,
+          "years": [
+            2012
+          ]
+        },
+        "Swift VDI BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 25.2,
+          "years": [
+            2014
+          ]
+        },
+        "Swift VVT VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.0,
+          "years": [
+            2018
+          ]
+        },
+        "Swift VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.0,
+          "years": [
+            2013,
+            2016,
+            2017,
+            2018,
+            2020
+          ]
+        },
+        "Swift VXI BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.0,
+          "years": [
+            2013,
+            2015
+          ]
+        },
+        "Swift VXI Optional": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.4,
+          "years": [
+            2017
+          ]
+        },
+        "Swift ZDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 22.9,
+          "years": [
+            2013
+          ]
+        },
+        "Swift ZXI Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.38,
+          "years": [
+            2021
+          ]
+        },
+        "Swift ZXI Plus DT AMT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.56,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Vitara": {
+        "Vitara Brezza LXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 17.03,
+          "years": [
+            2021
+          ]
+        },
+        "Vitara Brezza VDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.3,
+          "years": [
+            2019
+          ]
+        },
+        "Vitara Brezza VXI AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 18.76,
+          "years": [
+            2022
+          ]
+        },
+        "Vitara Brezza ZDi": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.3,
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        "Vitara Brezza ZDi AMT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.3,
+          "years": [
+            2020
+          ]
+        },
+        "Vitara Brezza ZDi Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.3,
+          "years": [
+            2019
+          ]
+        },
+        "Vitara Brezza ZDi Plus AMT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.3,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "Vitara Brezza ZDi Plus AMT Dual Tone": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.3,
+          "years": [
+            2018
+          ]
+        },
+        "Vitara Brezza ZDi Plus Dual Tone": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1248.0,
+          "mileage_kmpl": 24.3,
+          "years": [
+            2016,
+            2018
+          ]
+        }
+      },
+      "Wagon": {
+        "Wagon R CNG LXI": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 5833.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2018,
+            2019,
+            2020
+          ]
+        },
+        "Wagon R LX BS IV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6704.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2012
+          ]
+        },
+        "Wagon R LXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6705.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2019,
+            2020,
+            2022
+          ]
+        },
+        "Wagon R LXI BS IV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 20.51,
+          "years": [
+            2014
+          ]
+        },
+        "Wagon R LXI BSIII": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 671.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2011
+          ]
+        },
+        "Wagon R LXI CNG": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 26.6,
+          "years": [
+            2013,
+            2018
+          ]
+        },
+        "Wagon R LXI Minor": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2010
+          ]
+        },
+        "Wagon R VXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 21.79,
+          "years": [
+            2022
+          ]
+        },
+        "Wagon R VXI 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2019,
+            2020
+          ]
+        },
+        "Wagon R VXI 1.2 BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 21.5,
+          "years": [
+            2018
+          ]
+        },
+        "Wagon R VXI AMT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 21.79,
+          "years": [
+            2016,
+            2017,
+            2018,
+            2021
+          ]
+        },
+        "Wagon R VXI AMT 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2018
+          ]
+        },
+        "Wagon R VXI BS IV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 998.0,
+          "mileage_kmpl": 20.51,
+          "years": [
+            2012,
+            2016
+          ]
+        },
+        "Wagon R VXi BSII": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 671.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2013,
+            2014,
+            2015
+          ]
+        },
+        "Wagon R ZXI AMT 1.2": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 20.52,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "XL6": {
+        "XL6 Alpha": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 6,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 19.01,
+          "years": [
+            2019
+          ]
+        },
+        "XL6 Alpha AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 6,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 17.99,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Zen": {
+        "Zen Estilo LXI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 671.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2013
+          ]
+        }
+      }
+    },
+    "Mercedes-Benz": {
+      "A": {
+        "A Class A200 CDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 20.0,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "AMG": {
+        "AMG A 35 4MATIC BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2999.0,
+          "mileage_kmpl": 8.9,
+          "years": [
+            2022
+          ]
+        },
+        "AMG C43 4MATIC Coupe": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2999.0,
+          "mileage_kmpl": 8.9,
+          "years": [
+            2019
+          ]
+        },
+        "AMG GLA 35 4MATIC": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2999.0,
+          "mileage_kmpl": 8.9,
+          "years": [
+            2022
+          ]
+        },
+        "AMG GLC 43 4MATIC Coupe": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2999.0,
+          "mileage_kmpl": 8.9,
+          "years": [
+            2022
+          ]
+        },
+        "AMG GLE 53 Coupe": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2999.0,
+          "mileage_kmpl": 8.9,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "B": {
+        "B Class B180 Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1595.0,
+          "mileage_kmpl": 14.8,
+          "years": [
+            2016
+          ]
+        },
+        "B Class B180 Sports": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1595.0,
+          "mileage_kmpl": 11.9,
+          "years": [
+            2013
+          ]
+        }
+      },
+      "C-Class": {
+        "C-Class 200 K AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1796.0,
+          "mileage_kmpl": 11.7,
+          "years": [
+            2014
+          ]
+        },
+        "C-Class 220 CDI AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 14.84,
+          "years": [
+            2013
+          ]
+        },
+        "C-Class C 200": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1496.0,
+          "mileage_kmpl": 16.9,
+          "years": [
+            2023
+          ]
+        },
+        "C-Class C 200 AVANTGARDE": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1991.0,
+          "mileage_kmpl": 14.74,
+          "years": [
+            2016
+          ]
+        },
+        "C-Class C 220 CDI Avantgarde": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 19.27,
+          "years": [
+            2013,
+            2015,
+            2017
+          ]
+        },
+        "C-Class C 220 CDI BE Avantgare": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 14.84,
+          "years": [
+            2014
+          ]
+        },
+        "C-Class C 220 CDI Grand Edition": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 11.78,
+          "years": [
+            2014
+          ]
+        },
+        "C-Class C 220d Avantgarde Edition C": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 19.27,
+          "years": [
+            2018
+          ]
+        },
+        "C-Class Prime C 220d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1950.0,
+          "mileage_kmpl": 12.6,
+          "years": [
+            2019
+          ]
+        },
+        "C-Class Progressive C 200": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1950.0,
+          "mileage_kmpl": 11.9,
+          "years": [
+            2019,
+            2020,
+            2021
+          ]
+        },
+        "C-Class Progressive C 220d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1950.0,
+          "mileage_kmpl": 12.6,
+          "years": [
+            2019,
+            2020,
+            2021,
+            2022
+          ]
+        }
+      },
+      "CLA": {
+        "CLA 200 CDI Sport": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 17.9,
+          "years": [
+            2016
+          ]
+        },
+        "CLA 200 CGI Sport": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1991.0,
+          "mileage_kmpl": 15.04,
+          "years": [
+            2018
+          ]
+        },
+        "CLA Urban Sport 200d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 17.9,
+          "years": [
+            2017,
+            2018,
+            2019
+          ]
+        }
+      },
+      "CLS-Class": {
+        "CLS-Class 250 CDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 19.4,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "E-Class": {
+        "E-Class E 200 CGI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1991.0,
+          "mileage_kmpl": 12.0,
+          "years": [
+            2014,
+            2015
+          ]
+        },
+        "E-Class E 350d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2018
+          ]
+        },
+        "E-Class E250 CDI Avantgarde": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 13.0,
+          "years": [
+            2017
+          ]
+        },
+        "E-Class Exclusive E 200 BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1991.0,
+          "mileage_kmpl": 15.0,
+          "years": [
+            2022
+          ]
+        },
+        "E-Class Exclusive E 220 d BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1950.0,
+          "mileage_kmpl": 16.1,
+          "years": [
+            2018,
+            2019
+          ]
+        },
+        "E-Class Exclusive E 220d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1950.0,
+          "mileage_kmpl": 16.1,
+          "years": [
+            2020,
+            2021
+          ]
+        },
+        "E-Class Expression E 200 BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1991.0,
+          "mileage_kmpl": 15.0,
+          "years": [
+            2018,
+            2019
+          ]
+        }
+      },
+      "G": {
+        "G G 350d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2925.0,
+          "mileage_kmpl": 8.13,
+          "years": [
+            2021
+          ]
+        },
+        "G G 63 AMG": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 3982.0,
+          "mileage_kmpl": 8.13,
+          "years": [
+            2023
+          ]
+        }
+      },
+      "GL-Class": {
+        "GL-Class 350 CDI Blue Efficiency": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 11.3,
+          "years": [
+            2014,
+            2016
+          ]
+        }
+      },
+      "GLA": {
+        "GLA Class 200": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1991.0,
+          "mileage_kmpl": 13.7,
+          "years": [
+            2017
+          ]
+        },
+        "GLA Class 200 d Sport": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 17.9,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "GLC": {
+        "GLC 200": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1991.0,
+          "mileage_kmpl": 12.74,
+          "years": [
+            2020,
+            2022
+          ]
+        },
+        "GLC 220d 4MATIC Sport": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 17.9,
+          "years": [
+            2018
+          ]
+        },
+        "GLC Coupe 300d 4MATIC BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1950.0,
+          "mileage_kmpl": 16.34,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "GLE": {
+        "GLE 250d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 17.9,
+          "years": [
+            2018
+          ]
+        },
+        "GLE 300d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2996.0,
+          "mileage_kmpl": 9.7,
+          "years": [
+            2020,
+            2022
+          ]
+        },
+        "GLE 300d BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2996.0,
+          "mileage_kmpl": 9.7,
+          "years": [
+            2020,
+            2022
+          ]
+        },
+        "GLE 400 4MATIC": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2996.0,
+          "mileage_kmpl": 9.7,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "GLS": {
+        "GLS 350d 4MATIC": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 11.0,
+          "years": [
+            2016,
+            2017
+          ]
+        },
+        "GLS 400d 4MATIC": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 11.0,
+          "years": [
+            2022
+          ]
+        },
+        "GLS 400d 4MATIC BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 11.0,
+          "years": [
+            2020,
+            2021,
+            2023
+          ]
+        }
+      },
+      "M-Class": {
+        "M-Class ML 250 CDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2143.0,
+          "mileage_kmpl": 15.26,
+          "years": [
+            2015
+          ]
+        },
+        "M-Class ML 350 4Matic": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 11.74,
+          "years": [
+            2015
+          ]
+        },
+        "M-Class ML 350 CDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 11.74,
+          "years": [
+            2011,
+            2014
+          ]
+        }
+      },
+      "S-Class": {
+        "S-Class Maybach S500": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 4663.0,
+          "mileage_kmpl": 7.81,
+          "years": [
+            2016,
+            2018
+          ]
+        },
+        "S-Class S 350 CDI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2987.0,
+          "mileage_kmpl": 13.5,
+          "years": [
+            2015
+          ]
+        },
+        "S-Class S 350 L": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 3498.0,
+          "mileage_kmpl": 10.13,
+          "years": [
+            2009
+          ]
+        },
+        "S-Class S 350 d": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2925.0,
+          "mileage_kmpl": 13.5,
+          "years": [
+            2019,
+            2020,
+            2021
+          ]
+        },
+        "S-Class S 350d BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2996.0,
+          "mileage_kmpl": 7.81,
+          "years": [
+            2022
+          ]
+        },
+        "S-Class S 450": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2996.0,
+          "mileage_kmpl": 7.81,
+          "years": [
+            2018
+          ]
+        },
+        "S-Class S 500 L": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 5461.0,
+          "mileage_kmpl": 7.81,
+          "years": [
+            2014
+          ]
+        },
+        "S-Class S400": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2996.0,
+          "mileage_kmpl": 7.81,
+          "years": [
+            2017
+          ]
+        },
+        "S-Class S450 4Matic": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2996.0,
+          "mileage_kmpl": 7.81,
+          "years": [
+            2023
+          ]
+        }
+      },
+      "V-Class": {
+        "V-Class 2019-2022 Exclusive": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 6,
+          "engine_cc": 1950.0,
+          "mileage_kmpl": 16.0,
+          "years": [
+            2019
+          ]
+        }
+      }
+    },
+    "Mini": {
+      "3": {
+        "3 DOOR John Cooper Works 2019-2020": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 16.47,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "Cooper": {
+        "Cooper Clubman Cooper S": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1998.0,
+          "mileage_kmpl": 13.79,
+          "years": [
+            2017
+          ]
+        }
+      }
+    },
+    "Mitsubishi": {
+      "Cedia": {
+        "Cedia Sports": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1999.0,
+          "mileage_kmpl": 13.17,
+          "years": [
+            2013
+          ]
+        }
+      },
+      "Outlander": {
+        "Outlander 2.4": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2360.0,
+          "mileage_kmpl": 11.3,
+          "years": [
+            2010
+          ]
+        },
+        "Outlander 2.4 CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2360.0,
+          "mileage_kmpl": 10.2,
+          "years": [
+            2019
+          ]
+        }
+      }
+    },
+    "Nissan": {
+      "Kicks": {
+        "Kicks XV Premium D BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 20.45,
+          "years": [
+            2019
+          ]
+        }
+      },
+      "Magnite": {
+        "Magnite Turbo CVT XV Premium Opt BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 17.4,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "Micra": {
+        "Micra Active XV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 19.69,
+          "years": [
+            2018
+          ]
+        },
+        "Micra Active XV S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 19.49,
+          "years": [
+            2015,
+            2016,
+            2018
+          ]
+        },
+        "Micra CVT XV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 19.34,
+          "years": [
+            2017
+          ]
+        },
+        "Micra XL": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 18.06,
+          "years": [
+            2010
+          ]
+        },
+        "Micra XL CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 19.34,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "Sunny": {
+        "Sunny Petrol Special Edition": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 16.95,
+          "years": [
+            2013
+          ]
+        },
+        "Sunny XL CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 17.97,
+          "years": [
+            2014
+          ]
+        },
+        "Sunny XV CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 17.5,
+          "years": [
+            2017,
+            2019
+          ]
+        }
+      }
+    },
+    "Porsche": {
+      "Cayenne": {
+        "Cayenne 3.6 S Platinum Edition": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 3604.0,
+          "mileage_kmpl": 12.5,
+          "years": [
+            2023
+          ]
+        },
+        "Cayenne Base": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 3604.0,
+          "mileage_kmpl": 12.5,
+          "years": [
+            2019
+          ]
+        }
+      }
+    },
+    "Renault": {
+      "Captur": {
+        "Captur 1.5 Diesel RXE": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 20.37,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "Duster": {
+        "Duster 110PS Diesel RxL": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 19.01,
+          "years": [
+            2014
+          ]
+        },
+        "Duster 110PS Diesel RxZ AMT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 19.6,
+          "years": [
+            2018
+          ]
+        },
+        "Duster 85PS Diesel RxS": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 19.87,
+          "years": [
+            2016,
+            2018,
+            2019
+          ]
+        },
+        "Duster Petrol RXS CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 14.99,
+          "years": [
+            2018
+          ]
+        },
+        "Duster RXL AWD": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 19.01,
+          "years": [
+            2014
+          ]
+        },
+        "Duster RXS": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 16.42,
+          "years": [
+            2021
+          ]
+        },
+        "Duster RXS Option CVT BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 13.9,
+          "years": [
+            2019
+          ]
+        },
+        "Duster RXZ": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 16.42,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "KWID": {
+        "KWID 1.0 RXL BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 6706.0,
+          "mileage_kmpl": 23.01,
+          "years": [
+            2020
+          ]
+        },
+        "KWID 1.0 RXT Optional": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 23.01,
+          "years": [
+            2019
+          ]
+        },
+        "KWID 1.0 RXT Optional AT 2016-2019": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 23.01,
+          "years": [
+            2017
+          ]
+        },
+        "KWID Climber 1.0 AMT Opt": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 22.0,
+          "years": [
+            2020
+          ]
+        },
+        "KWID RXT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 799.0,
+          "mileage_kmpl": 25.17,
+          "years": [
+            2016
+          ]
+        }
+      },
+      "Scala": {
+        "Scala Diesel RxZ": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1461.0,
+          "mileage_kmpl": 21.64,
+          "years": [
+            2012
+          ]
+        }
+      },
+      "Triber": {
+        "Triber RXL BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 20.0,
+          "years": [
+            2022
+          ]
+        }
+      }
+    },
+    "Skoda": {
+      "Kushaq": {
+        "Kushaq 1.0 TSI Style BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 19.2,
+          "years": [
+            2021
+          ]
+        },
+        "Kushaq 1.5 TSI Style DSG": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 18.89,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Octavia": {
+        "Octavia 1.8 TSI AT L K": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1798.0,
+          "mileage_kmpl": 15.1,
+          "years": [
+            2019
+          ]
+        },
+        "Octavia Ambition 1.4 TSI MT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1395.0,
+          "mileage_kmpl": 16.8,
+          "years": [
+            2016
+          ]
+        },
+        "Octavia L and K 1.9 TDI MT": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1896.0,
+          "mileage_kmpl": 16.4,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Rapid": {
+        "Rapid 1.5 TDI AT Style Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 21.66,
+          "years": [
+            2016
+          ]
+        },
+        "Rapid 1.6 MPI AT Elegance Plus Black Package": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1598.0,
+          "mileage_kmpl": 14.3,
+          "years": [
+            2015
+          ]
+        },
+        "Rapid 1.6 MPI Ambition Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1598.0,
+          "mileage_kmpl": 15.0,
+          "years": [
+            2015
+          ]
+        }
+      },
+      "Superb": {
+        "Superb LK 1.8 TSI AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1798.0,
+          "mileage_kmpl": 14.67,
+          "years": [
+            2016,
+            2019,
+            2020
+          ]
+        }
+      }
+    },
+    "Tata": {
+      "Altroz": {
+        "Altroz XE Diesel": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 19.33,
+          "years": [
+            2021
+          ]
+        },
+        "Altroz XM plus BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 19.33,
+          "years": [
+            2022
+          ]
+        },
+        "Altroz XZ Plus BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 19.33,
+          "years": [
+            2021,
+            2022
+          ]
+        }
+      },
+      "Harrier": {
+        "Harrier XT Plus": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 16.35,
+          "years": [
+            2019
+          ]
+        },
+        "Harrier XTA Plus AT BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 14.6,
+          "years": [
+            2021
+          ]
+        },
+        "Harrier XZ": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 16.35,
+          "years": [
+            2019
+          ]
+        },
+        "Harrier XZ BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 16.35,
+          "years": [
+            2019
+          ]
+        },
+        "Harrier XZA AT BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 14.6,
+          "years": [
+            2022
+          ]
+        },
+        "Harrier XZA Plus (O) AT BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 14.6,
+          "years": [
+            2021
+          ]
+        },
+        "Harrier XZA Plus AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 14.6,
+          "years": [
+            2021
+          ]
+        },
+        "Harrier XZA Plus Red Dark Diesel AT BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 14.6,
+          "years": [
+            2023
+          ]
+        }
+      },
+      "Nano": {
+        "Nano CNG XM": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 4,
+          "engine_cc": 3748.0,
+          "mileage_kmpl": 18.52,
+          "years": [
+            2015
+          ]
+        }
+      },
+      "Nexon": {
+        "Nexon 1.2 Revotron XZ Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2019
+          ]
+        },
+        "Nexon 1.2 Revotron XZA Plus DualTone": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 17.0,
+          "years": [
+            2019
+          ]
+        },
+        "Nexon XM BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.33,
+          "years": [
+            2021
+          ]
+        },
+        "Nexon XZ Plus BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.33,
+          "years": [
+            2020
+          ]
+        },
+        "Nexon XZ Plus Diesel S": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1497.0,
+          "mileage_kmpl": 21.19,
+          "years": [
+            2020
+          ]
+        },
+        "Nexon XZA Plus AMT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 17.05,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Punch": {
+        "Punch Creative AMT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 18.8,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Safari": {
+        "Safari XZA Plus (O) Adventure Edition AT BSVI": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 14.08,
+          "years": [
+            2021
+          ]
+        },
+        "Safari XZA Plus AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1956.0,
+          "mileage_kmpl": 14.08,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Tiago": {
+        "Tiago 1.05 Revotorq XT": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1047.0,
+          "mileage_kmpl": 27.28,
+          "years": [
+            2018
+          ]
+        },
+        "Tiago 1.2 Revotron XT": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 23.84,
+          "years": [
+            2017
+          ]
+        },
+        "Tiago 1.2 Revotron XZ Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 23.84,
+          "years": [
+            2019
+          ]
+        },
+        "Tiago XT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 19.01,
+          "years": [
+            2021
+          ]
+        },
+        "Tiago XZ": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 20.09,
+          "years": [
+            2017,
+            2020,
+            2022
+          ]
+        },
+        "Tiago XZ Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 23.84,
+          "years": [
+            2019
+          ]
+        },
+        "Tiago XZ Plus CNG BSVI": {
+          "fuel_type": "CNG",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 26.49,
+          "years": [
+            2022
+          ]
+        },
+        "Tiago XZ Plus Dual Tone Roof BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 19.01,
+          "years": [
+            2020
+          ]
+        },
+        "Tiago XZA Plus AMT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 19.0,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Tigor": {
+        "Tigor XZA Plus": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 20.3,
+          "years": [
+            2020
+          ]
+        }
+      }
+    },
+    "Toyota": {
+      "Camry": {
+        "Camry 2.5 Hybrid": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2494.0,
+          "mileage_kmpl": 19.16,
+          "years": [
+            2016,
+            2017
+          ]
+        },
+        "Camry Hybrid": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2494.0,
+          "mileage_kmpl": 19.16,
+          "years": [
+            2015
+          ]
+        }
+      },
+      "Corolla": {
+        "Corolla Altis 1.4 DG": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1364.0,
+          "mileage_kmpl": 21.43,
+          "years": [
+            2018
+          ]
+        },
+        "Corolla Altis 1.8 G CVT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1798.0,
+          "mileage_kmpl": 14.28,
+          "years": [
+            2016
+          ]
+        },
+        "Corolla Altis G": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1798.0,
+          "mileage_kmpl": 14.53,
+          "years": [
+            2011
+          ]
+        },
+        "Corolla Altis G AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1798.0,
+          "mileage_kmpl": 14.28,
+          "years": [
+            2014
+          ]
+        },
+        "Corolla Altis VL AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1798.0,
+          "mileage_kmpl": 14.28,
+          "years": [
+            2016
+          ]
+        }
+      },
+      "Etios": {
+        "Etios 1.4 VXD": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1364.0,
+          "mileage_kmpl": 23.59,
+          "years": [
+            2016
+          ]
+        },
+        "Etios Cross 1.4L VD": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1364.0,
+          "mileage_kmpl": 23.59,
+          "years": [
+            2016
+          ]
+        },
+        "Etios GD": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1364.0,
+          "mileage_kmpl": 23.59,
+          "years": [
+            2015
+          ]
+        },
+        "Etios Liva 1.2 V": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 17.71,
+          "years": [
+            2017
+          ]
+        },
+        "Etios Liva G": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 17.71,
+          "years": [
+            2012
+          ]
+        },
+        "Etios Liva VXD": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1364.0,
+          "mileage_kmpl": 23.59,
+          "years": [
+            2014
+          ]
+        },
+        "Etios V": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1496.0,
+          "mileage_kmpl": 16.78,
+          "years": [
+            2014,
+            2015
+          ]
+        }
+      },
+      "Fortuner": {
+        "Fortuner 2.8 2WD AT BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2755.0,
+          "mileage_kmpl": 12.9,
+          "years": [
+            2016,
+            2017
+          ]
+        },
+        "Fortuner 2.8 4WD AT BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2755.0,
+          "mileage_kmpl": 15.04,
+          "years": [
+            2019
+          ]
+        },
+        "Fortuner 2.8 4WD MT": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2755.0,
+          "mileage_kmpl": 14.24,
+          "years": [
+            2018
+          ]
+        },
+        "Fortuner 4X4 Diesel AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2868.5,
+          "mileage_kmpl": 12.73,
+          "years": [
+            2021
+          ]
+        },
+        "Fortuner 4x2 AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2982.0,
+          "mileage_kmpl": 12.55,
+          "years": [
+            2015,
+            2016
+          ]
+        },
+        "Fortuner 4x4 AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2982.0,
+          "mileage_kmpl": 12.55,
+          "years": [
+            2016
+          ]
+        },
+        "Fortuner Legender 4x2 AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2868.5,
+          "mileage_kmpl": 12.73,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Glanza": {
+        "Glanza S": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 22.35,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Hyryder": {
+        "Hyryder V AWD BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 19.39,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "Innova": {
+        "Innova 2.5 GX 7 STR BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2494.0,
+          "mileage_kmpl": 12.8,
+          "years": [
+            2010
+          ]
+        },
+        "Innova 2.5 VX 7 STR BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2494.0,
+          "mileage_kmpl": 12.8,
+          "years": [
+            2012
+          ]
+        },
+        "Innova Crysta 2.4 G MT": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2393.0,
+          "mileage_kmpl": 13.68,
+          "years": [
+            2018
+          ]
+        },
+        "Innova Crysta 2.4 G MT 8 STR": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 8,
+          "engine_cc": 2393.0,
+          "mileage_kmpl": 13.68,
+          "years": [
+            2016
+          ]
+        },
+        "Innova Crysta 2.4 VX MT": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2393.0,
+          "mileage_kmpl": 13.68,
+          "years": [
+            2019
+          ]
+        },
+        "Innova Crysta 2.4 VX MT BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 7,
+          "engine_cc": 2393.0,
+          "mileage_kmpl": 13.68,
+          "years": [
+            2019
+          ]
+        },
+        "Innova Crysta 2.7 ZX AT BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2694.0,
+          "mileage_kmpl": 10.75,
+          "years": [
+            2018
+          ]
+        },
+        "Innova Crysta 2.8 GX AT BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2755.0,
+          "mileage_kmpl": 11.36,
+          "years": [
+            2017,
+            2019
+          ]
+        },
+        "Innova Crysta 2.8 ZX AT BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 2755.0,
+          "mileage_kmpl": 11.36,
+          "years": [
+            2019,
+            2020
+          ]
+        }
+      },
+      "Urban": {
+        "Urban cruiser Premium": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 17.03,
+          "years": [
+            2022
+          ]
+        },
+        "Urban cruiser Premium AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1462.0,
+          "mileage_kmpl": 18.76,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Yaris": {
+        "Yaris J": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1496.0,
+          "mileage_kmpl": 17.1,
+          "years": [
+            2018
+          ]
+        },
+        "Yaris J BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1496.0,
+          "mileage_kmpl": 17.1,
+          "years": [
+            2021
+          ]
+        },
+        "Yaris J CVT BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1496.0,
+          "mileage_kmpl": 17.8,
+          "years": [
+            2018
+          ]
+        }
+      }
+    },
+    "Volkswagen": {
+      "Ameo": {
+        "Ameo 1.5 TDI Comfortline": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 21.66,
+          "years": [
+            2020
+          ]
+        },
+        "Ameo 1.5 TDI Highline AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 22.0,
+          "years": [
+            2017
+          ]
+        }
+      },
+      "Beetle": {
+        "Beetle 2.0": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 4,
+          "engine_cc": 1984.0,
+          "mileage_kmpl": 10.98,
+          "years": [
+            2010
+          ]
+        }
+      },
+      "Polo": {
+        "Polo 1.0 MPI Comfortline": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 18.26,
+          "years": [
+            2018
+          ]
+        },
+        "Polo 1.2 MPI Comfortline": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 16.2,
+          "years": [
+            2016
+          ]
+        },
+        "Polo 1.2 MPI Trendline": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 16.84,
+          "years": [
+            2017
+          ]
+        },
+        "Polo Diesel Comfortline 1.2L": {
+          "fuel_type": "Diesel",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1199.0,
+          "mileage_kmpl": 22.07,
+          "years": [
+            2011
+          ]
+        },
+        "Polo GT TSI Sport Edition": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 17.21,
+          "years": [
+            2017
+          ]
+        },
+        "Polo Petrol Comfortline 1.2L": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 16.47,
+          "years": [
+            2012
+          ]
+        },
+        "Polo Petrol Highline 1.2L": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1198.0,
+          "mileage_kmpl": 16.47,
+          "years": [
+            2011,
+            2014
+          ]
+        }
+      },
+      "Taigun": {
+        "Taigun 1.0 TSI Topline AT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 18.41,
+          "years": [
+            2022
+          ]
+        },
+        "Taigun 1.0 TSI Topline ES": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 19.87,
+          "years": [
+            2022
+          ]
+        },
+        "Taigun 1.5 TSI GT BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 18.47,
+          "years": [
+            2021
+          ]
+        }
+      },
+      "Vento": {
+        "Vento 1.2 TSI Highline AT": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1197.0,
+          "mileage_kmpl": 18.19,
+          "years": [
+            2015
+          ]
+        },
+        "Vento 1.5 TDI Highline AT": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1498.0,
+          "mileage_kmpl": 22.15,
+          "years": [
+            2017
+          ]
+        },
+        "Vento 1.6 Highline": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1598.0,
+          "mileage_kmpl": 16.09,
+          "years": [
+            2016
+          ]
+        },
+        "Vento Petrol Comfortline": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 1598.0,
+          "mileage_kmpl": 15.04,
+          "years": [
+            2013
+          ]
+        }
+      },
+      "Virtus": {
+        "Virtus Highline BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 19.4,
+          "years": [
+            2023
+          ]
+        },
+        "Virtus Topline BSVI": {
+          "fuel_type": "Petrol",
+          "transmission": "Manual",
+          "seats": 5,
+          "engine_cc": 999.0,
+          "mileage_kmpl": 19.4,
+          "years": [
+            2023
+          ]
+        }
+      }
+    },
+    "Volvo": {
+      "S60": {
+        "S60 Cross Country D4 AWD BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2400.0,
+          "mileage_kmpl": 19.6,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "S90": {
+        "S90 D4 Momentum": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1969.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2018
+          ]
+        },
+        "S90 D4 Momentum BSIV": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1969.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2018
+          ]
+        }
+      },
+      "XC": {
+        "XC 90 B6 Inscription 7STR": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 7,
+          "engine_cc": 1969.0,
+          "mileage_kmpl": 17.2,
+          "years": [
+            2022
+          ]
+        }
+      },
+      "XC40": {
+        "XC40 D4 R-Design": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1969.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2018
+          ]
+        },
+        "XC40 T4 R-Design": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1969.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2022
+          ]
+        },
+        "XC40 T4 R-Design BSIV": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1969.0,
+          "mileage_kmpl": 18.0,
+          "years": [
+            2020
+          ]
+        }
+      },
+      "XC60": {
+        "XC60 B5 Ultimate": {
+          "fuel_type": "Petrol",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1969.0,
+          "mileage_kmpl": 11.2,
+          "years": [
+            2022
+          ]
+        },
+        "XC60 D4 Momentum": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 1984.0,
+          "mileage_kmpl": 14.7,
+          "years": [
+            2018
+          ]
+        },
+        "XC60 D5 Inscription": {
+          "fuel_type": "Diesel",
+          "transmission": "Automatic",
+          "seats": 5,
+          "engine_cc": 2400.0,
+          "mileage_kmpl": 11.2,
+          "years": [
+            2020
+          ]
+        }
+      }
+    }
+  }
+}

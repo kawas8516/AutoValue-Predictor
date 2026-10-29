@@ -1,29 +1,93 @@
-import pickle
+import json
+
+import joblib
+import pandas as pd
 import streamlit as st
 
-d1 = {'Comprehensive':0, 'Third Party insurance':1, 'Zero Dep':2, 'Not Available':3, 'Third Party':1}
-d2= {'Manual':0, 'Automatic':1}
-d3= {'Petrol': 0, 'Diesel': 1, 'CNG':2}
-d4 = {'First Owner':1, 'Second Owner': 2, 'Third Owner':3,'Fifth Owner':5, 'fourth owner':4}
-final_model= pickle.load(open('final_model.pkl', 'rb'))
+import features as F
+
+OWNERSHIP_LABELS = {1: 'First', 2: 'Second', 3: 'Third', 4: 'Fourth', 5: 'Fifth'}
 
 
-st.title('Car price prediction')
-insurance_validity= st.text_input('Insurance validity:')
-fuel_type = st.text_input('Fuel type:')
-kms_driven = st.text_input('kms driven:')
-ownsership =st.text_input('ownsership:')
-transmission= st.text_input('transmission type:')
+@st.cache_resource
+def load_model():
+    return joblib.load('final_model.joblib')
 
-if st.button('predict'):
-	insurance_validity= d1[insurance_validity]
-	transmission= d2[transmission]
-	fuel_type= d3[fuel_type]
-	ownsership = d4[ownsership]
-	kms_driven = int(kms_driven)
-	yp =int(final_model.predict(test)[0])
-	st.write("Predicted price of the car is ", yp)
-#try to use all cols
-#scaling
-#streamlit app-> user drop down, Radio Button,slider
-#deployement on AWS or PaaS (Python Anywhere, Heroku, Render)
+
+@st.cache_data
+def load_metadata():
+    with open('model_metadata.json') as f:
+        return json.load(f)
+
+
+@st.cache_data
+def load_listings():
+    return F.load_clean()
+
+
+def format_price(lakhs):
+    if lakhs >= 100:
+        return f'₹{lakhs / 100:.2f} Cr'
+    return f'₹{lakhs:.2f} L'
+
+
+st.set_page_config(page_title='AutoAtlas', page_icon='🚗', layout='centered')
+model = load_model()
+meta = load_metadata()
+listings = load_listings()
+catalog, choices, ranges = meta['catalog'], meta['choices'], meta['ranges']
+
+st.title('AutoAtlas — used car price estimate')
+st.caption(
+    f"{meta['model']} trained on {meta['rows']} unique Indian listings. "
+    f"Typical error on unseen cars: {meta['holdout_metrics']['median_ape_pct']}%."
+)
+
+col1, col2, col3 = st.columns(3)
+brand = col1.selectbox('Brand', sorted(catalog))
+car_model = col2.selectbox('Model', sorted(catalog[brand]))
+variants = catalog[brand][car_model]
+variant = col3.selectbox('Variant', sorted(variants))
+spec = variants[variant]
+
+col1, col2 = st.columns(2)
+year_min, year_max = ranges['manufacturing_year']
+year = col1.number_input('Manufacturing year', year_min, year_max, value=max(spec['years']))
+kms_min, kms_max = ranges['kms_driven']
+kms = col2.number_input('Kilometres driven', kms_min, kms_max, value=50_000, step=1_000)
+
+col1, col2, col3 = st.columns(3)
+fuel = col1.selectbox('Fuel', choices['fuel_type'], index=choices['fuel_type'].index(spec['fuel_type']))
+transmission = col2.radio('Transmission', choices['transmission'],
+                          index=choices['transmission'].index(spec['transmission']), horizontal=True)
+ownership = col3.selectbox('Owner', choices['ownership'], format_func=OWNERSHIP_LABELS.get)
+insurance = st.selectbox('Insurance', choices['insurance_validity'])
+
+with st.expander('Specs (auto-filled from variant)'):
+    col1, col2, col3 = st.columns(3)
+    engine = col1.number_input('Engine (cc)', 600, 7000, value=int(spec['engine_cc']))
+    mileage = col2.number_input('Mileage (kmpl)', 5.0, 40.0, value=float(spec['mileage_kmpl']))
+    seats = col3.number_input('Seats', 2, 9, value=spec['seats'])
+
+if st.button('Estimate price', type='primary'):
+    row = pd.DataFrame([{
+        'brand': brand, 'model': car_model, 'variant': variant,
+        'manufacturing_year': year, 'kms_driven': kms, 'ownership': ownership,
+        'fuel_type': fuel, 'transmission': transmission, 'insurance_validity': insurance,
+        'seats': seats, 'engine_cc': engine, 'mileage_kmpl': mileage,
+    }])[F.INPUT_COLUMNS]
+    price = float(model.predict(row)[0])
+    low, high = price * meta['interval_80pct']['low'], price * meta['interval_80pct']['high']
+
+    st.metric('Estimated price', format_price(price))
+    st.write(f'80% of similar cars sell between **{format_price(low)}** and **{format_price(high)}**.')
+
+    similar = listings[(listings['brand'] == brand) & (listings['model'] == car_model)]
+    if not similar.empty:
+        st.subheader(f'{len(similar)} {brand} {car_model} listings in the dataset')
+        st.dataframe(
+            similar[['variant', 'manufacturing_year', 'kms_driven', 'fuel_type', 'transmission', 'price']]
+            .sort_values('manufacturing_year', ascending=False),
+            hide_index=True,
+            column_config={'price': st.column_config.NumberColumn('price (lakhs)', format='%.2f')},
+        )
